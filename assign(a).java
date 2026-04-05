@@ -1,32 +1,43 @@
+import java.util.Scanner;
+
 class Shapes {
     double length, breadth, radius;
 
-    // Constructor for Rectangle
     Shapes(double l, double b) {
         length = l;
         breadth = b;
     }
 
-    // Constructor for Circle
     Shapes(double r) {
         radius = r;
     }
 
-    // Method overloading - Area of Rectangle
     void area(double l, double b) {
         System.out.println("Area of Rectangle = " + (l * b));
     }
 
-    // Method overloading - Area of Circle
     void area(double r) {
         System.out.println("Area of Circle = " + (3.14 * r * r));
     }
 
     public static void main(String[] args) {
-        Shapes rect = new Shapes(5, 4);
-        rect.area(5, 4);
+        Scanner sc = new Scanner(System.in);
 
-        Shapes circle = new Shapes(3);
-        circle.area(3);
+        System.out.print("Enter length of rectangle: ");
+        double l = sc.nextDouble();
+
+        System.out.print("Enter breadth of rectangle: ");
+        double b = sc.nextDouble();
+
+        Shapes rect = new Shapes(l, b);
+        rect.area(l, b);
+
+        System.out.print("\nEnter radius of circle: ");
+        double r = sc.nextDouble();
+
+        Shapes circle = new Shapes(r);
+        circle.area(r);
+
+        sc.close();
     }
 }
